@@ -1,0 +1,969 @@
+/* ==========================================================================
+   AETHERNOTES PREMIUM APPLICATION STYLESHEET
+   ========================================================================== */
+
+/* 1. Reset & Global variables */
+:root {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Global Transitions */
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 0.15s ease;
+
+    /* Theme Tokens (Dark Mode Default) */
+    --bg-app: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-glow: rgba(59, 130, 246, 0.25);
+    
+    /* App Shadow variables */
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 15px rgba(59, 130, 246, 0.15);
+
+    /* Category Badges Styling in Dark Mode */
+    --badge-bg: rgba(255, 255, 255, 0.06);
+    --badge-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Theme Variables */
+body.light-theme {
+    --bg-app: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: rgba(15, 23, 42, 0.08);
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-glow: rgba(37, 99, 235, 0.15);
+    
+    --shadow-soft: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
+    --shadow-glow: 0 0 15px rgba(37, 99, 235, 0.08);
+    
+    --badge-bg: rgba(15, 23, 42, 0.04);
+    --badge-border: rgba(15, 23, 42, 0.06);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    transition: background-color var(--transition-medium), color var(--transition-medium);
+    overflow-x: hidden;
+}
+
+/* Main Layout Wrapper */
+.app-wrapper {
+    width: 95%;
+    max-width: 1400px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* 2. Premium Header Panel */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    z-index: 10;
+    transition: background var(--transition-medium), border var(--transition-medium);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary-color), #60a5fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 18px;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.logo-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo-accent {
+    color: var(--primary-color);
+    transition: color var(--transition-medium);
+}
+
+/* Live Search Container */
+.search-container {
+    flex: 1;
+    max-width: 480px;
+    position: relative;
+    margin: 0 20px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: color var(--transition-fast);
+}
+
+#searchBar {
+    width: 100%;
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px 12px 42px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    transition: all var(--transition-medium);
+}
+
+#searchBar:focus {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-glow);
+}
+
+#searchBar:focus + .search-icon {
+    color: var(--primary-color);
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    display: none; /* Controlled dynamically */
+}
+
+.clear-search-btn:hover {
+    color: var(--text-main);
+}
+
+/* Header Action Buttons */
+.header-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.control-btn:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* 3. Dynamic Stats Dashboard */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px 24px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all var(--transition-medium);
+}
+
+.stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* 4. Two-Column Workspace Workspace Grid */
+.workspace {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* 5. Editor Section Panel */
+.editor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 30px;
+    transition: background var(--transition-medium), border var(--transition-medium);
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.flex-1 { flex: 1; }
+.flex-0 { flex: 0 0 auto; }
+
+/* Styling Input Forms */
+.editor-form input[type="text"],
+.editor-form select,
+.editor-form textarea,
+.modal-body input[type="text"],
+.modal-body select,
+.modal-body textarea {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+    transition: all var(--transition-medium);
+}
+
+.editor-form input[type="text"]:focus,
+.editor-form select:focus,
+.editor-form textarea:focus,
+.modal-body input[type="text"]:focus,
+.modal-body select:focus,
+.modal-body textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-glow);
+}
+
+.editor-form textarea,
+.modal-body textarea {
+    height: 140px;
+    resize: none;
+    line-height: 1.5;
+}
+
+.char-counter {
+    align-self: flex-end;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Pin Toggle Button */
+.pin-toggle-btn {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--transition-fast);
+}
+
+.pin-toggle-btn.pinned {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: #eab308;
+    color: #eab308;
+    text-shadow: 0 0 4px rgba(234,179,8,0.2);
+}
+
+.pin-toggle-btn:hover {
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+/* Color Circle Palette Selectors */
+.color-palette {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+}
+
+.color-option {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+}
+
+.color-option.selected {
+    transform: scale(1.15);
+    border-color: var(--text-main);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.color-option.selected::after {
+    content: "\f00c";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #1e293b; /* dark checkmark color */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Form Action Buttons */
+.editor-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.primary-btn {
+    flex: 1;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 6px 16px var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.secondary-btn {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.secondary-btn:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: var(--text-muted);
+}
+
+/* 6. Notes Dashboard Display Section */
+.notes-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Categorized filter pills */
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-pill {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+.filter-pill.active {
+    background: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.text-gold {
+    color: #eab308;
+}
+
+.filter-pill.active .text-gold {
+    color: #ffffff;
+}
+
+/* 7. Dynamic Sticky Note Cards */
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.note-card {
+    --card-accent: #3b82f6; /* over-written inline */
+    --card-light-tint: rgba(59, 130, 246, 0.05);
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 6px solid var(--card-accent);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    transition: all var(--transition-medium);
+    animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-card), 0 0 20px var(--card-light-tint);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Light Theme Note Coloring Overlays */
+body.light-theme .note-card {
+    background: var(--card-light-tint);
+    border-color: rgba(15, 23, 42, 0.05);
+    border-left: 6px solid var(--card-accent);
+}
+
+body.light-theme .note-card:hover {
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Note Details Inside Card */
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.note-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.note-pin-indicator {
+    color: #eab308;
+    font-size: 14px;
+    text-shadow: 0 0 6px rgba(234,179,8,0.3);
+}
+
+.note-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    word-break: break-word;
+    white-space: pre-wrap; /* Preserve spaces and linebreaks */
+    flex: 1;
+}
+
+body.light-theme .note-body {
+    color: #334155; /* Darker readable text on light pastel notes */
+}
+
+/* Note Metadata Footer */
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 14px;
+    margin-top: 5px;
+    gap: 10px;
+}
+
+.note-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.note-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.note-tag {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: var(--card-accent);
+}
+
+/* Card Button Actions */
+.note-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.note-action-btn {
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.note-action-btn:hover {
+    color: #ffffff;
+}
+
+.edit-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* 8. Empty Board Fallback State */
+.empty-state {
+    display: none; /* Controlled dynamically */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 20px;
+    text-align: center;
+    gap: 15px;
+    box-shadow: var(--shadow-soft);
+    margin-top: 10px;
+}
+
+.empty-icon {
+    font-size: 48px;
+    color: var(--text-muted);
+    opacity: 0.4;
+    animation: floatIcon 3s ease-in-out infinite;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 320px;
+}
+
+/* 9. Premium Glassmorphic Modal Dialog */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-medium);
+}
+
+.modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    border-radius: 24px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transform: scale(0.9);
+    transition: transform var(--transition-medium);
+}
+
+.modal.open .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 14px;
+}
+
+.modal-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-modal-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.close-modal-btn:hover {
+    color: var(--text-main);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 18px;
+    margin-top: 5px;
+}
+
+/* 10. Footer Section */
+.app-footer {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   11. CUSTOM KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeOutCollapse {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.85);
+        margin: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        height: 0;
+        border: none;
+        overflow: hidden;
+    }
+}
+
+@keyframes floatIcon {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Deleted active animation class */
+.note-card.deleting {
+    animation: fadeOutCollapse 0.4s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+/* ==========================================================================
+   12. MOBILE VIEWPORT MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+    
+    .editor-card {
+        position: relative;
+        top: 0;
+    }
+    
+    .stats-bar {
+        gap: 12px;
+    }
+    
+    .stat-card {
+        padding: 12px 18px;
+    }
+    
+    .stat-num {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+    }
+    
+    .search-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+    
+    .header-controls {
+        align-self: flex-end;
+    }
+    
+    .stats-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .stat-card {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .stat-num {
+        order: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-wrapper {
+        width: 92%;
+        margin: 15px auto;
+        gap: 16px;
+    }
+    
+    .header-brand {
+        gap: 8px;
+    }
+    
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+    
+    .logo-title {
+        font-size: 18px;
+    }
+    
+    .editor-card {
+        padding: 18px;
+    }
+    
+    .section-title {
+        font-size: 16px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .pin-toggle-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .color-palette {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .filter-controls {
+        gap: 6px;
+    }
+    
+    .filter-pill {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    
+    .notes-container {
+        grid-template-columns: 1fr;
+    }
+}

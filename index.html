@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A premium responsive notes taking web application with advanced search, categorization, color tagging, note pinning, theme toggling, and offline localStorage persistence." />
+    <title>AetherNotes | Premium Sticky Notes & Organizing App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean modern iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+
+    <div class="app-wrapper">
+        <!-- Premium Header Panel -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="logo-icon"><i class="fas fa-edit"></i></div>
+                <h1 class="logo-title"><span class="logo-accent">Aether</span>Notes</h1>
+            </div>
+
+            <!-- Central Live Search Control -->
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchBar" placeholder="Search notes by title, tag, or content..." aria-label="Search Notes" />
+                <button id="clearSearchBtn" class="clear-search-btn" title="Clear Search"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="header-controls">
+                <button class="control-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="control-btn" id="exportData" title="Export Notes as JSON" aria-label="Export Data">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="control-btn" id="importDataBtn" title="Import Notes from JSON" aria-label="Import Data">
+                    <i class="fas fa-upload"></i>
+                </button>
+                <input type="file" id="importDataFile" accept=".json" style="display: none;" />
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-num" id="totalNotesCount">0</span>
+                <span class="stat-label">Total Notes</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="pinnedNotesCount">0</span>
+                <span class="stat-label">Pinned Notes</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="notesCategoryCount">0</span>
+                <span class="stat-label">Categories</span>
+            </div>
+        </section>
+
+        <!-- Main Workspace Layout -->
+        <main class="workspace">
+            
+            <!-- Left Panel: Note Creator Form -->
+            <aside class="editor-section">
+                <div class="editor-card">
+                    <h2 class="section-title"><i class="fas fa-feather-alt"></i> Compose Note</h2>
+                    
+                    <div class="editor-form">
+                        <!-- Note Title Input -->
+                        <div class="form-group">
+                            <label for="noteTitle">Title</label>
+                            <input type="text" id="noteTitle" placeholder="Give your note a title..." max-length="50" autocomplete="off" />
+                        </div>
+
+                        <!-- Note Body Text Area -->
+                        <div class="form-group">
+                            <label for="noteText">Your Thoughts</label>
+                            <textarea id="noteText" placeholder="Write something amazing today..." required></textarea>
+                            <div class="char-counter"><span id="charCount">0</span> / 1000 characters</div>
+                        </div>
+
+                        <!-- Flex options: Categories & Colors -->
+                        <div class="form-row">
+                            <!-- Category tags selection -->
+                            <div class="form-group flex-1">
+                                <label for="noteCategory">Category</label>
+                                <select id="noteCategory">
+                                    <option value="Personal">🏠 Personal</option>
+                                    <option value="Work">💼 Work</option>
+                                    <option value="Idea">💡 Idea</option>
+                                    <option value="Study">📚 Study</option>
+                                    <option value="Urgent">🔥 Urgent</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Pin Switch -->
+                            <div class="form-group flex-0">
+                                <label for="notePin">Pin Note</label>
+                                <button type="button" class="pin-toggle-btn" id="notePinBtn" aria-label="Pin Note">
+                                    <i class="far fa-star"></i> Pin
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Color Selector -->
+                        <div class="form-group">
+                            <label>Card Color theme</label>
+                            <div class="color-palette" id="colorPalette">
+                                <!-- Colors injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="editor-actions">
+                            <button id="addBtn" class="primary-btn"><i class="fas fa-plus"></i> Add Note</button>
+                            <button id="clearEditorBtn" class="secondary-btn" title="Clear inputs"><i class="fas fa-eraser"></i> Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel: Dynamic Note Grid -->
+            <section class="notes-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-sticky-note"></i> My Board</h2>
+                    
+                    <!-- Filters Panel -->
+                    <div class="filter-controls" id="filterControls">
+                        <button class="filter-pill active" data-filter="All">All</button>
+                        <button class="filter-pill" data-filter="Pinned"><i class="fas fa-star text-gold"></i> Pinned</button>
+                        <button class="filter-pill" data-filter="Personal">🏠 Personal</button>
+                        <button class="filter-pill" data-filter="Work">💼 Work</button>
+                        <button class="filter-pill" data-filter="Idea">💡 Idea</button>
+                        <button class="filter-pill" data-filter="Study">📚 Study</button>
+                        <button class="filter-pill" data-filter="Urgent">🔥 Urgent</button>
+                    </div>
+                </div>
+
+                <!-- Main Notes Container (Responsive Grid) -->
+                <div id="notesContainer" class="notes-container">
+                    <!-- Notes injected dynamically by script -->
+                </div>
+
+                <!-- Empty State Fallback -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon"><i class="far fa-clipboard"></i></div>
+                    <h3>No Notes Found</h3>
+                    <p>Start organizing your life by adding your very first note in the composer panel!</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Premium Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 SoftGrowTech Web Development Portfolio. Task 3 - AetherNotes App.</p>
+        </footer>
+    </div>
+
+    <!-- Edit Note Modal Dialog -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Note</h3>
+                <button class="close-modal-btn" id="closeEditModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editTitle">Title</label>
+                    <input type="text" id="editTitle" />
+                </div>
+                <div class="form-group">
+                    <label for="editText">Content</label>
+                    <textarea id="editText"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory">
+                            <option value="Personal">🏠 Personal</option>
+                            <option value="Work">💼 Work</option>
+                            <option value="Idea">💡 Idea</option>
+                            <option value="Study">📚 Study</option>
+                            <option value="Urgent">🔥 Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-group flex-0">
+                        <label for="editPinBtn">Pin Note</label>
+                        <button type="button" class="pin-toggle-btn" id="editPinBtn">
+                            <i class="far fa-star"></i> Pinned
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Card Color</label>
+                    <div class="color-palette" id="editColorPalette">
+                        <!-- Colors injected via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveEditBtn" class="primary-btn"><i class="fas fa-save"></i> Save Changes</button>
+                <button id="cancelEditBtn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
